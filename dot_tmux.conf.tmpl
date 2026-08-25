@@ -1,0 +1,44 @@
+# Set vi keybindings for scrolling
+set-window-option -g mode-keys vi
+
+# Set vi keybinding for switch panel (instead of arrow keys)
+bind h select-pane -L
+bind j select-pane -D
+bind k select-pane -U
+bind l select-pane -R
+
+bind-key -T copy-mode-vi v send -X begin-selection
+bind-key -T copy-mode-vi V send -X select-line
+bind-key -T copy-mode-vi y send -X copy-pipe-and-cancel 'xclip -in -selection clipboard'
+
+# History lines (default 2000)
+set-option -g history-limit 30000
+
+# NVIM checkhealth: Set correct colors for nvim
+# set-option -g default-terminal "screen-256color"
+# set-option -sa terminal-overrides ',xterm-256color:RGB'
+# NEW SOURCE: https://medium.com/@dubistkomisch/how-to-actually-get-italics-and-true-colour-to-work-in-iterm-tmux-vim-9ebe55ebc2be
+set -g default-terminal 'tmux-256color'
+set -as terminal-overrides ',xterm*:Tc:sitm=\E[3m'
+
+# NVIM checkhealth: set escape time
+set-option -sg escape-time 10
+
+# NVIM checkhealth: set escape time
+set-option -g focus-events on
+
+# Change appearance of status bar
+{{ if eq .machineType "devenv" }}
+set-option -g status-style 'fg=#302f2c,bg=#fca503'
+{{ else if eq .machineType "server" }}
+set-option -g status-style 'bg=#ff0000,fg=#ffffff'
+{{ else }}
+# keep default
+{{ end }}
+
+# Set alias to search pane with PCRE regex
+bind-key F command-prompt -p "PCRE pattern" \
+  "split-window -v -l 20 '~/scripts/tmux-pane-search-pcre.sh \"%%\"'"
+
+# Set default shell to bash, will otherwise start sh
+set-option -g default-shell /bin/bash

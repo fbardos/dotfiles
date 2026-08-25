@@ -1,0 +1,8 @@
+{{ if ne .machineType "pc" }}
+.config/i3/
+.config/qutebrowser/
+{{ end }}
+
+{{ if ne .machineType "devenv" }}
+.config/nvim/
+{{ end }}
