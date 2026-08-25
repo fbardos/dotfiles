@@ -1,6 +1,7 @@
 {{ if ne .machineType "pc" }}
 .config/i3/
 .config/qutebrowser/
+.config/alacritty/
 {{ end }}
 
 {{ if ne .machineType "devenv" }}
